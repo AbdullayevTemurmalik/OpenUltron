@@ -1,0 +1,22 @@
+{
+  "code": "hi",
+  "name": "Hindi",
+  "script": "[\u0900-\u097f]",
+  "tts_voice": "hi-IN-MadhurNeural",
+  "yes": "haan?|ha|ji|bhej( do|o)?|haan bhej( do)?",
+  "yes_and": "haan?",
+  "no": "mat|nahi|rehne do",
+  "remember": "yaad rakh",
+  "forget": "bhool",
+  "remind": "yaad dila",
+  "latin_words": [
+    "hai", "hain", "tha", "thi", "nahi", "nahin", "kya", "kyun", "kyon", "haan", "aur",
+    "toh", "bhi", "abhi", "kuch", "koi", "baat", "kar", "karo", "karna", "karenge",
+    "karunga", "raha", "rahi", "rahe", "gaya", "gayi", "bolo", "batao", "theek", "thik",
+    "accha", "acha", "aap", "tum", "mujhe", "aapka", "aapki", "aapko", "kaise", "kaisa",
+    "kab", "kahan", "yeh", "woh", "mein", "ka", "ki", "ke", "ko", "se", "ne", "lekin",
+    "kyunki", "bahut", "zyada", "thoda", "thodi", "chahiye", "sakta", "sakte", "hoga",
+    "hogi", "baad", "pehle", "aaj", "kal"
+  ],
+  "checked_by": "moved unchanged from the code that shipped before language packs"
+}

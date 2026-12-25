@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070b11" />
+  <meta name="description" content="Ultron — on-device AI assistant" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="icon" href="/favicon.ico" />
+  <title>Ultron</title>
+</head>
+<body>
+  <div id="root" class="notranslate" translate="no"></div>
+  <script>
+    // This phone's browser engine is too old: the app is still empty after 10 s, or it runs but can't be
+    // seen (no CSS inset, so every full-screen layer has no size). Old JavaScript on purpose.
+    setTimeout(function () {
+      var root = document.getElementById('root');
+      if ((root.childNodes.length && CSS.supports('inset', '0')) || !/Android/.test(navigator.userAgent)) return;
+      root.style.cssText = 'padding:80px 24px;font:18px/1.5 sans-serif;color:#000;background:#fff';
+      root.textContent = 'Ultron can\'t start here yet. Update "Android System WebView" and Chrome in the Play Store, then open Ultron again.';
+    }, 10000);
+  </script>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>
