@@ -1062,6 +1062,24 @@ async def transcribe_speech(request: Request):
     filename = getattr(audio_file, "filename", "audio.wav")
     ext = filename.rsplit(".", 1)[-1] if "." in filename else "wav"
 
+    stt_lang = (language or os.environ.get("ULTRON_STT_LANGUAGE", "")).strip().lower()
+    if stt_lang == "uz":
+        try:
+            from ultron.ultron_desktop import _transcribe_uz_gemini
+            from faster_whisper.audio import decode_audio
+
+            clip = await asyncio.to_thread(decode_audio, io.BytesIO(audio_bytes))
+            text = await asyncio.to_thread(_transcribe_uz_gemini, clip)
+            if text:
+                return {
+                    "text": text,
+                    "language": "uz",
+                    "confidence": 1.0,
+                    "duration_seconds": round(len(clip) / 16000.0, 2),
+                }
+        except Exception:
+            logger.warning("Gemini Uzbek STT failed; falling back to local backend", exc_info=True)
+
     try:
         result = await asyncio.to_thread(
             backend.transcribe,
