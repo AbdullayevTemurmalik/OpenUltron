@@ -892,8 +892,8 @@ class Ears:
             language="en" if _stt_language() == "uz" else _stt_language(),
             beam_size=1,
             hotwords="Альтрон, Ultron" if _stt_language() == "ru" else "Ultron",
-            initial_prompt="Альтрон" if _stt_language() == "ru" else "Ultron",
             without_timestamps=True,
+            vad_filter=True,
             no_speech_threshold=0.55,
             condition_on_previous_text=False,
         )
