@@ -83,7 +83,7 @@ _STOP = re.compile(
     r"^\W*(stop|wait|enough|quiet|shut up|cancel|ruko|bas|chup)\b\W*$", re.I
 )
 # ponytail: speech-to-text spellings of "Ultron"; add more here if it misses you.
-_ULTRON = r"(ultron|ultrons|iron ?tron|iron throne|ultran|ultrin|altron|oltron|alltron|all tron|ul tron|al tran|ultra on|ultraon|old ron|ultrón|альтрон|ультрон|олтрон|алтрон|элтрон|альтрона|ультрона)"
+_ULTRON = r"(ultron|ultrons|ultrun|iron ?tron|iron throne|ultran|ultrin|altron|oltron|eltron|oultron|o'ltron|alltron|all tron|ul tron|al tran|alt run|old tron|ultra on|ultraon|old ron|ultrón|альтрон|ультрон|олтрон|алтрон|элтрон|альтрона|ультрона)"
 _WAKE_PREFIX = re.compile(r"^\W*(hey|hi|he|okay|ok|salom|привет|эй|окей|слушай)?\W*" + _ULTRON + r"\b\W*", re.I)
 _WAKE_ANY = re.compile(
     r"\b" + _ULTRON + r"\b", re.I
@@ -872,7 +872,7 @@ class Ears:
             os.environ.get("ULTRON_DESKTOP_WAKE_MODEL", default_wake),
             device="cpu",
             compute_type="int8",
-            cpu_threads=2,
+            cpu_threads=4,
         )
         stt = WhisperModel(
             os.environ.get("ULTRON_DESKTOP_STT", "base.en"),
@@ -889,6 +889,8 @@ class Ears:
             beam_size=1,
             hotwords="Альтрон, Ultron" if _stt_language() == "ru" else "Ultron",
             without_timestamps=True,
+            no_speech_threshold=0.55,
+            condition_on_previous_text=False,
         )
         heard = " ".join(seg.text for seg in segs)
         log.info("Burst: %r", heard.strip()[:80])
@@ -980,7 +982,8 @@ class Ears:
                 frames = [*pre, *frames]
                 pre.clear()
                 heard = self.burst_text(wake, audio)
-                if _WAKE_ANY.search(heard) and voice_id.is_owner(audio):
+                if _WAKE_ANY.search(heard):
+                    log.info("Wake matched: %r", heard.strip()[:80])
                     mouth.stop()
                     self.app.set_state("hearing")
                     self._hear(stream, stt, frames, noise, wake_word=True)
