@@ -526,7 +526,10 @@ def owner_voice(audio: np.ndarray) -> bool:
             timeout=5,
         )
         r.raise_for_status()
-        return r.json().get("owner") is not False
+        data = r.json()
+        if data.get("score") is not None:
+            log.info("Voice ID check: owner=%s score=%.2f", data.get("owner"), float(data["score"]))
+        return data.get("owner") is not False
     except Exception as exc:
         log.warning("Voice check failed, checking locally: %s", exc)
         return voice_id.is_owner(audio)
@@ -666,6 +669,7 @@ class Mouth:
             self.said.append((time.time(), text))
             try:
                 if gen == self.gen:
+                    log.info("Speaking: %s", text[:120])
                     if audio is not None:
                         if not IS_WIN:
                             import tempfile
