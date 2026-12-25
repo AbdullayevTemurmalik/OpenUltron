@@ -83,7 +83,7 @@ _STOP = re.compile(
     r"^\W*(stop|wait|enough|quiet|shut up|cancel|ruko|bas|chup)\b\W*$", re.I
 )
 # ponytail: speech-to-text spellings of "Ultron"; add more here if it misses you.
-_ULTRON = r"(ultron|ultrons|ultrun|iron ?tron|iron throne|ultran|ultrin|altron|oltron|eltron|oultron|o'ltron|alltron|all tron|ul tron|al tran|alt run|old tron|ultra on|ultraon|old ron|ultrón|альтрон|ультрон|олтрон|алтрон|элтрон|альтрона|ультрона)"
+_ULTRON = r"(ultron|ultrons|ultrun|iron ?tron|iron throne|ultran|ultrin|altron|oltron|eltron|uthron|oultron|o'ltron|alltron|all tron|ul tron|al tran|alt run|old tron|ultra on|ultraon|old ron|ultrón|альтрон|ультрон|олтрон|алтрон|элтрон|альтрона|ультрона)"
 _WAKE_PREFIX = re.compile(r"^\W*(hey|hi|he|okay|ok|salom|привет|эй|окей|слушай)?\W*" + _ULTRON + r"\b\W*", re.I)
 _WAKE_ANY = re.compile(
     r"\b" + _ULTRON + r"\b", re.I
@@ -871,7 +871,7 @@ class Ears:
         # No ready-made offline "Ultron" detector exists, so a tiny Whisper model checks the
         # first moment of every burst of speech (~0.3 s on an idle CPU), then base.en hears the rest.
         lang = _stt_language()
-        default_wake = "tiny.en" if lang in ("en", "uz") else "tiny"
+        default_wake = "tiny.en" if lang == "en" else "tiny"
         wake = WhisperModel(
             os.environ.get("ULTRON_DESKTOP_WAKE_MODEL", default_wake),
             device="cpu",
@@ -892,6 +892,7 @@ class Ears:
             language="en" if _stt_language() == "uz" else _stt_language(),
             beam_size=1,
             hotwords="Альтрон, Ultron" if _stt_language() == "ru" else "Ultron",
+            initial_prompt="Альтрон" if _stt_language() == "ru" else "Ultron",
             without_timestamps=True,
             no_speech_threshold=0.55,
             condition_on_previous_text=False,
